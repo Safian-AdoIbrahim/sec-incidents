@@ -3256,7 +3256,7 @@ function toggleZone(i, only){ if (only){ const on = ssel.size === 1 && ssel.has(
 $('sReset').addEventListener('click', () => {
   closeSDD(); hideTip(); if (smap) smap.closePopup();
   ssel.clear(); sGroup = 'conf'; sItem = Object.assign({}, S_DEF); tGroup = 'conf'; sSort = {k:null, dir:-1};
-  pressSeg(); supdate();
+  pressSSeg(); supdate();
 });
 
 /* ---- horizontal bar chart ---- */
@@ -3330,9 +3330,9 @@ let sStLab = null;
 let smap = null, sZoneLayer = null, sLabels = [], sHlLayer = null, sCls = () => 0, sColors = [];
 const sGroupSeg = $('sGroupSeg');
 sGroupSeg.innerHTML = SGROUPS.map(g => '<button data-g="'+g.k+'" aria-pressed="false" title="'+esc(g.label)+'">'+segLab(g)+'</button>').join('');
-function pressSeg(){ sGroupSeg.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === sGroup)); }
-pressSeg();
-sGroupSeg.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.dataset.g === sGroup) return; sGroup = b.dataset.g; pressSeg(); if (smap) smap.closePopup(); drawSMap(); });
+function pressSSeg(){ sGroupSeg.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === sGroup)); }
+pressSSeg();
+sGroupSeg.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.dataset.g === sGroup) return; sGroup = b.dataset.g; pressSSeg(); if (smap) smap.closePopup(); drawSMap(); });
 function zoneVal(i){ return pool(SITEM[sItem[sGroup]], [i]).v; }
 function sStyle(f){
   const i = f.properties.i, v = zoneVal(i), off = ssel.size > 0 && !ssel.has(i);
